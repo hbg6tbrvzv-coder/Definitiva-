@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>G12 Money</title>
+<link rel="apple-touch-icon" href="app-icon.png">
+<link rel="icon" type="image/png" href="app-icon.png">
+<style>
+:root{--bg:#f3f4f6;--card:#ffffff;--ink:#0f172a;--muted:#6b7280;--line:#e5e7eb;--dark1:#121826;--dark2:#263246;--whiteLine:rgba(255,255,255,.13);--green:#16a34a;--yellow:#d97706;--red:#dc2626;--shadow:0 10px 30px rgba(15,23,42,.08);--r:22px}
+*{box-sizing:border-box}html,body{margin:0;padding:0}body{background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+.wrap{max-width:960px;margin:0 auto;padding:0 14px 96px}
+.header{margin:0 -14px 16px;padding:18px 16px 14px;background:linear-gradient(180deg,var(--dark1),var(--dark2));color:white;border-radius:0 0 28px 28px;box-shadow:var(--shadow)}
+.h-title{font-size:28px;font-weight:950;letter-spacing:-.04em;line-height:1;margin:0}.h-sub{margin-top:6px;color:#d1d5db;font-weight:800;font-size:15px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}.box{background:rgba(255,255,255,.08);border:1px solid var(--whiteLine);border-radius:18px;padding:14px;min-height:82px}.box.click{cursor:pointer}.k{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#d1d5db;font-weight:900}.v{font-size:24px;font-weight:950;letter-spacing:-.03em;margin-top:8px}
+.big{grid-column:1/-1;background:white;color:var(--ink);border-radius:20px;padding:14px}.big-title{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#6b7280;font-weight:900}.big-value{font-size:28px;font-weight:950;letter-spacing:-.04em;margin-top:3px}.status{float:right;border-radius:999px;padding:8px 10px;font-size:12px;font-weight:950}.status.green{background:#dcfce7;color:#166534}.status.yellow{background:#fef3c7;color:#92400e}.status.red{background:#fee2e2;color:#991b1b}.bar{height:12px;background:#e5e7eb;border-radius:999px;overflow:hidden;margin-top:12px}.bar>span{display:block;height:100%;width:0;background:var(--green)}
+.pills{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0 10px}.pill{border:1px solid #d1d5db;border-radius:999px;background:white;color:#111827;padding:12px 8px;font-size:13px;font-weight:950}.pill.active{background:#111827;color:white}
+.section{display:none}.section.active{display:block}.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:16px;margin:12px 0}.card h2{margin:0 0 12px;font-size:20px;letter-spacing:-.03em}.subcard{border:1px dashed #d1d5db;border-radius:18px;padding:14px;background:#fafafa}.small{font-size:12px;color:var(--muted);font-weight:750;line-height:1.35}.small2{font-size:13px;color:#4b5563;font-weight:800;line-height:1.45}.credit-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.credit-box{border:1px solid #e5e7eb;border-radius:18px;padding:12px;background:#fafafa}.credit-box .k2{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#6b7280;font-weight:900}.credit-box .v2{font-size:18px;font-weight:950;margin-top:6px}
+.list-item{border:1px solid #e5e7eb;border-radius:18px;padding:14px;background:white;margin:10px 0;cursor:pointer}.list-item.fixed{background:#fff7ed;border-color:#fed7aa}.li-head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}.li-title{font-size:17px;font-weight:950;letter-spacing:-.02em}.amt{font-size:18px;font-weight:950;white-space:nowrap}.meta{font-size:13px;color:#6b7280;font-weight:780;line-height:1.4;margin-top:4px}.tag{display:inline-block;border-radius:999px;padding:5px 9px;font-size:11px;font-weight:950;margin-top:8px}.tag.blue{background:#dbeafe;color:#1d4ed8}.tag.green{background:#dcfce7;color:#166534}.tag.orange{background:#ffedd5;color:#9a3412}.tag.gray{background:#f3f4f6;color:#374151}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}.btnrow{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}label{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:#6b7280;font-weight:950;margin:0 0 6px}input,select,textarea{width:100%;border:1px solid #d1d5db;border-radius:14px;padding:13px 12px;font-size:16px;background:white;color:#111827;font-weight:780}textarea{min-height:88px;resize:vertical}button{border:0;border-radius:15px;padding:13px 14px;background:#111827;color:white;font-weight:950;font-size:15px}button.secondary{background:white;color:#1d4ed8;border:1px solid #d1d5db}button.danger{background:#fee2e2;color:#991b1b}.note{border:1px dashed #cbd5e1;border-radius:16px;padding:12px;background:#fafafa;color:#4b5563;font-weight:760;line-height:1.35}.note.mon{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre-wrap}
+.bottom{position:fixed;bottom:0;left:0;right:0;z-index:50;background:rgba(255,255,255,.96);backdrop-filter:blur(14px);border-top:1px solid #e5e7eb;padding:10px 10px calc(10px + env(safe-area-inset-bottom));display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}.bottom button{border:1px solid #d1d5db;background:white;color:#2563eb;border-radius:999px;padding:14px 8px;font-weight:950}.bottom button.active{background:#111827;color:white}
+.hidden{display:none!important}.modal{position:fixed;inset:0;background:rgba(15,23,42,.56);display:flex;align-items:flex-end;justify-content:center;padding:14px;z-index:80}.modalbox{background:white;border-radius:24px 24px 18px 18px;max-width:700px;width:100%;max-height:90vh;overflow:auto;padding:18px;box-shadow:0 24px 60px rgba(0,0,0,.24)}.modalhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}.x{background:#f3f4f6;color:#111827;border:1px solid #e5e7eb;border-radius:999px;width:40px;height:40px;padding:0}
+@media (min-width:760px){.modal{align-items:center}.modalbox{border-radius:24px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="header">
+    <h1 class="h-title">G12 Money</h1>
+    <div class="h-sub" id="headerCycle">ciclo — · giorno 23</div>
+    <div class="grid">
+      <div class="box"><div class="k">Guadagno ciclo</div><div class="v" id="topIncome">—</div></div>
+      <div class="box"><div class="k">Spese fisse</div><div class="v" id="topFixed">—</div></div>
+      <div class="box"><div class="k">Budget massimo</div><div class="v" id="topBudget">—</div></div>
+      <div class="box"><div class="k">Variabili immediate</div><div class="v" id="topVariable">—</div></div>
+      <div class="box"><div class="k">Residuo budget</div><div class="v" id="topRemain">—</div></div>
+      <div class="box click" onclick="toggleReserve()"><div class="k">Saldo conto nascosto</div><div class="v" id="topReserve">••••</div></div>
+      <div class="big"><span id="statusPill" class="status yellow">Rischio</span><div class="big-title">Media giornaliera residua ciclo 23→23</div><div class="big-value" id="dailyLeft">—</div><div class="bar"><span id="barFill"></span></div><div class="small2" id="bigNote" style="margin-top:8px">—</div></div>
+    </div>
+  </div>
+
+  <div class="pills">
+    <button class="pill active" id="pillReport" onclick="showSection('report')">Report</button>
+    <button class="pill" id="pillInsert" onclick="showSection('insert')">Inserisci</button>
+    <button class="pill" id="pillBudget" onclick="showSection('budget')">Budget</button>
+    <button class="pill" id="pillBackup" onclick="showSection('backup')">Backup</button>
+  </div>
+
+  <section class="section active" id="section-report">
+    <div class="card">
+      <h2>Quadro ciclo</h2>
+      <div class="subcard" id="cycleFrame"></div>
+    </div>
+    <div class="card">
+      <h2>Carta di credito</h2>
+      <div class="credit-grid">
+        <div class="credit-box"><div class="k2">Carta addebitata nel ciclo</div><div class="v2" id="ccUsed">—</div></div>
+        <div class="credit-box"><div class="k2">Carta pendente totale</div><div class="v2" id="ccPending">—</div></div>
+        <div class="credit-box"><div class="k2">Data competenza</div><div class="v2" id="ccChargeCycle">—</div></div>
+        <div class="credit-box"><div class="k2">Prossimo addebito</div><div class="v2" id="ccNextCharge">—</div></div>
+      </div>
+    </div>
+    <div class="card">
+      <h2>Ultime uscite</h2>
+      <div class="small" style="margin-bottom:8px">Tocca una scheda per modificarla o cancellarla.</div>
+      <div id="latestList"></div>
+    </div>
+  </section>
+
+  <section class="section" id="section-insert">
+    <div class="card">
+      <h2>Nuova uscita</h2>
+      <div class="row">
+        <div><label>Data spesa</label><input id="expDate" type="date"></div>
+        <div><label>Importo €</label><input id="expAmount" type="number" step="0.01" inputmode="decimal"></div>
+      </div>
+      <div class="row" style="margin-top:10px">
+        <div><label>Argomento</label><select id="expCategory"></select></div>
+        <div><label>Pagamento</label><select id="expMethod"><option value="immediato">Immediato / conto</option><option value="fineco_credit">Carta di credito</option></select></div>
+      </div>
+      <div style="margin-top:10px"><label>Descrizione</label><input id="expDesc" placeholder="es. jeans, spesa, benzina..."></div>
+      <div class="row" style="margin-top:10px">
+        <div><label>Necessaria?</label><select id="expNecessary"><option value="true">Sì</option><option value="false">No</option></select></div>
+        <div><label>Prevista?</label><select id="expPlanned"><option value="true">Sì</option><option value="false">No</option></select></div>
+      </div>
+      <div class="note" style="margin-top:12px" id="expPreview">—</div>
+      <div class="btnrow"><button onclick="saveExpense()">Salva uscita</button><button class="secondary" onclick="resetExpenseForm()">Pulisci</button></div>
+    </div>
+  </section>
+
+  <section class="section" id="section-budget">
+    <div class="card">
+      <h2>Impostazioni budget</h2>
+      <div class="row">
+        <div><label>Guadagno ciclo €</label><input id="setIncome" type="number" step="0.01"></div>
+        <div><label>Budget massimo variabile €</label><input id="setBudget" type="number" step="0.01"></div>
+      </div>
+      <div class="row" style="margin-top:10px">
+        <div><label>Giorno inizio ciclo</label><input id="setCycleDay" type="number" min="1" max="28"></div>
+        <div><label>Giorno addebito carta</label><input id="setFinecoDay" type="number" min="1" max="28"></div>
+      </div>
+      <div class="row" style="margin-top:10px">
+        <div><label>Saldo conto iniziale €</label><input id="setReserveStart" type="number" step="0.01"></div>
+        <div><label>Password saldo</label><input id="setReservePassword" type="password"></div>
+      </div>
+      <div class="row" style="margin-top:10px">
+        <div><label>Data saldo iniziale</label><input id="setBalanceStartDate" type="date"></div>
+        <div><label>Primo stipendio futuro</label><input id="setFirstFutureSalaryDate" type="date"></div>
+      </div>
+      <div class="btnrow"><button onclick="saveSettings()">Salva impostazioni</button><button class="secondary" onclick="resetSettingsView()">Ricarica campi</button></div>
+    </div>
+
+    <div class="card">
+      <h2>Spese fisse</h2>
+      <div class="row">
+        <div><label>Nome</label><input id="fixName" placeholder="es. affitto, luce, assicurazione"></div>
+        <div><label>Importo €</label><input id="fixAmount" type="number" step="0.01"></div>
+      </div>
+      <div class="row3" style="margin-top:10px">
+        <div><label>Data inizio</label><input id="fixStartDate" type="date"></div>
+        <div><label>Frequenza</label><select id="fixFrequency"><option value="monthly">Mensile</option><option value="bimonthly">Bimestrale</option><option value="quarterly">Trimestrale</option><option value="semiannual">Semestrale</option><option value="annual">Annuale</option></select></div>
+        <div><label>Fino al giorno</label><input id="fixEndDate" type="date"></div>
+      </div>
+      <div class="row" style="margin-top:10px">
+        <div><label>Argomento</label><select id="fixCategory"></select></div>
+        <div><label>Pagamento</label><select id="fixMethod"><option value="immediato">Immediato / conto</option><option value="fineco_credit">Carta di credito</option></select></div>
+      </div>
+      <div class="btnrow"><button onclick="saveFixed()">Salva spesa fissa</button><button class="secondary" onclick="resetFixedForm()">Pulisci</button></div>
+      <div id="fixedList" style="margin-top:12px"></div>
+    </div>
+  </section>
+
+  <section class="section" id="section-backup">
+    <div class="card">
+      <h2>Backup</h2>
+      <div class="btnrow"><button onclick="exportBackup()">Esporta backup JSON</button><button class="secondary" onclick="document.getElementById('importFile').click()">Importa file JSON</button></div>
+      <input id="importFile" type="file" accept=".json,application/json,text/plain,*/*" class="hidden" onchange="importBackup(event)">
+      <div style="margin-top:10px"><label>Import manuale</label><textarea id="manualJson" placeholder="Incolla qui il JSON del backup"></textarea></div>
+      <div class="btnrow"><button onclick="importManual()">Importa testo</button><button class="secondary" onclick="document.getElementById('manualJson').value=''">Pulisci</button></div>
+    </div>
+    <div class="card">
+      <h2>Regola carta di credito</h2>
+      <div class="note mon">Se metodo pagamento = Carta di credito:
+  data_contabile = giorno 10 del mese successivo alla data_spesa
+
+Se metodo pagamento ≠ Carta di credito:
+  data_contabile = data_spesa
+
+Il ciclo conteggia la spesa se:
+  inizio_ciclo ≤ data_contabile &lt; fine_ciclo</div>
+    </div>
+  </section>
+</div>
+
+<div class="bottom">
+  <button id="navReport" class="active" onclick="showSection('report')">Report</button>
+  <button id="navInsert" onclick="showSection('insert')">+ Uscita</button>
+  <button id="navBudget" onclick="showSection('budget')">Budget</button>
+</div>
+
+<div id="editModal" class="modal hidden"><div class="modalbox"><div class="modalhead"><h2 style="margin:0">Modifica uscita</h2><button class="x" onclick="closeEdit()">×</button></div>
+<input type="hidden" id="editExpId">
+<div class="row"><div><label>Data spesa</label><input id="editExpDate" type="date"></div><div><label>Importo €</label><input id="editExpAmount" type="number" step="0.01"></div></div>
+<div class="row" style="margin-top:10px"><div><label>Argomento</label><select id="editExpCategory"></select></div><div><label>Pagamento</label><select id="editExpMethod"><option value="immediato">Immediato / conto</option><option value="fineco_credit">Carta di credito</option></select></div></div>
+<div style="margin-top:10px"><label>Descrizione</label><input id="editExpDesc"></div>
+<div class="row" style="margin-top:10px"><div><label>Necessaria?</label><select id="editExpNecessary"><option value="true">Sì</option><option value="false">No</option></select></div><div><label>Prevista?</label><select id="editExpPlanned"><option value="true">Sì</option><option value="false">No</option></select></div></div>
+<div class="note" style="margin-top:12px" id="editExpPreview">—</div>
+<div class="btnrow"><button onclick="updateExpense()">Aggiorna</button><button class="danger" onclick="deleteExpense()">Cancella</button></div></div></div>
+
+<div id="editFixedModal" class="modal hidden"><div class="modalbox"><div class="modalhead"><h2 style="margin:0">Modifica spesa fissa</h2><button class="x" onclick="closeFixedEdit()">×</button></div>
+<input type="hidden" id="editFixId">
+<div class="row"><div><label>Nome</label><input id="editFixName"></div><div><label>Importo €</label><input id="editFixAmount" type="number" step="0.01"></div></div>
+<div class="row3" style="margin-top:10px"><div><label>Data inizio</label><input id="editFixStartDate" type="date"></div><div><label>Frequenza</label><select id="editFixFrequency"><option value="monthly">Mensile</option><option value="bimonthly">Bimestrale</option><option value="quarterly">Trimestrale</option><option value="semiannual">Semestrale</option><option value="annual">Annuale</option></select></div><div><label>Fino al giorno</label><input id="editFixEndDate" type="date"></div></div>
+<div class="row" style="margin-top:10px"><div><label>Argomento</label><select id="editFixCategory"></select></div><div><label>Pagamento</label><select id="editFixMethod"><option value="immediato">Immediato / conto</option><option value="fineco_credit">Carta di credito</option></select></div></div>
+<div class="btnrow"><button onclick="updateFixed()">Aggiorna</button><button class="danger" onclick="deleteFixed()">Cancella</button></div></div></div>
+
+<script>
+const KEY='g12_money_rebuilt_fineco_v1';
+const euro=n=>Number(n||0).toLocaleString('it-IT',{style:'currency',currency:'EUR'});
+const pad=n=>String(n).padStart(2,'0');
+const iso=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const it=d=>`${pad(d.getDate())}/${pad(d.getMonth()+1)}/${d.getFullYear()}`;
+const parseISO=s=>{const [y,m,d]=String(s).slice(0,10).split('-').map(Number);return new Date(y,m-1,d)};
+const esc=s=>String(s||'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[m]));
+const CATS=['Abbigliamento','Alimentari','Auto / carburante','Casa','Bollette / utenze','Bar / ristoranti','Salute','Trasporti','Abbonamenti','Altro'];
+
+function defaultState(){return {settings:{income:3100,budget:1315,cycleDay:23,finecoDay:10,reserveStart:3600,balanceStartDate:'2026-05-28',firstFutureSalaryDate:'2026-06-23',reservePassword:'G12'},expenses:[],fixed:[],ui:{reserveUnlocked:false}}}
+function boolish(v,def=true){if(v===undefined||v===null||v==='') return def; if(typeof v==='boolean') return v; return String(v).toLowerCase()==='true'}
+function normMethod(v){const s=String(v||'').toLowerCase();return (s.includes('carta')||s.includes('credit')||s.includes('fineco'))?'fineco_credit':'immediato'}
+function normExpense(e){return {id:String(e.id||e.uid||Date.now()+Math.random()),date:e.date||e.data||e.data_spesa||e.createdAt||iso(new Date()),amount:Number(e.amount??e.importo??e.somma??e.value??0),category:e.category||e.categoria||e.argomento||'Altro',method:normMethod(e.method||e.metodo||e.payment||e.card),desc:e.desc||e.descrizione||e.description||'',necessary:boolish(e.necessary??e.necessaria,true),planned:boolish(e.planned??e.prevista,true)}}
+function normFixed(f){return {id:String(f.id||f.uid||Date.now()+Math.random()),name:f.name||f.nome||f.title||'Spesa fissa',amount:Number(f.amount??f.importo??f.somma??0),startDate:f.startDate||f.date||f.data||f.decorrenza||iso(new Date()),endDate:f.endDate||f.finoAlGiorno||f.finoAl||f.endMonth||'',frequency:f.frequency||f.frequenza||'monthly',category:f.category||f.categoria||'Bollette / utenze',method:normMethod(f.method||f.metodo||f.payment||f.card),active:boolish(f.active,true)}}
+function normalize(raw){
+  raw=raw||{};
+  const settings=raw.settings||{};
+  let out=defaultState();
+  out.settings.income=Number(settings.income??raw.actualCycleSalary??raw.monthlySalary??raw.salary??3100);
+  out.settings.budget=Number(settings.budget??raw.cycleBudget??1315);
+  out.settings.cycleDay=Number(settings.cycleDay??settings.cycleStartDay??raw.salaryDay??23);
+  out.settings.finecoDay=Number(settings.finecoDay??raw.creditCardDebitDay??10);
+  out.settings.reserveStart=Number(settings.reserveStart??raw.reserveTotal??raw.vaultStart??raw.balanceStart??3600);
+  out.settings.balanceStartDate=String(settings.balanceStartDate??raw.balanceStartDate??'2026-05-28');
+  out.settings.firstFutureSalaryDate=String(settings.firstFutureSalaryDate??raw.firstFutureSalaryDate??'2026-06-23');
+  out.settings.reservePassword=String(settings.reservePassword??raw.reservePassword??'G12');
+  out.expenses=(raw.expenses||raw.spese||raw.transactions||raw.movimenti||[]).map(normExpense).filter(x=>x.amount>0);
+  out.fixed=(raw.fixed||raw.fixedRecurring||raw.speseFisse||raw.fixedExpensesList||raw.ricorrenti||[]).map(normFixed).filter(x=>x.amount>0);
+  out.ui=raw.ui||{reserveUnlocked:false};
+  return out;
+}
+let state=normalize(JSON.parse(localStorage.getItem(KEY)||'null'));
+if(!state || !state.settings) state=defaultState();
+function persist(){localStorage.setItem(KEY,JSON.stringify(state))}
+function fillCats(){['expCategory','fixCategory','editExpCategory','editFixCategory'].forEach(id=>{const el=document.getElementById(id); if(!el) return; const val=el.value; el.innerHTML=CATS.map(c=>`<option>${esc(c)}</option>`).join(''); if(val) el.value=val});}
+function finecoAccountingDate(dateISO){const d=parseISO(dateISO);return new Date(d.getFullYear(),d.getMonth()+1,Number(state.settings.finecoDay||10))}
+function accountingDate(item){return item.method==='fineco_credit'?finecoAccountingDate(item.date||item.startDate):parseISO(item.date||item.startDate)}
+function currentCycle(ref=new Date()){const sd=Number(state.settings.cycleDay||23); let start=new Date(ref.getFullYear(),ref.getMonth(),sd); if(ref<start) start=new Date(ref.getFullYear(),ref.getMonth()-1,sd); return {start,end:new Date(start.getFullYear(),start.getMonth()+1,sd)}}
+function cycleForDate(d){const sd=Number(state.settings.cycleDay||23); let start=new Date(d.getFullYear(),d.getMonth(),sd); if(d<start) start=new Date(d.getFullYear(),d.getMonth()-1,sd); return {start,end:new Date(start.getFullYear(),start.getMonth()+1,sd)}}
+function inCycleByAccounting(item,cycle=currentCycle()){const a=accountingDate(item);return a>=cycle.start && a<cycle.end}
+function addMonths(d,n){return new Date(d.getFullYear(),d.getMonth()+n,d.getDate())}
+function freqMonths(f){return {monthly:1,bimonthly:2,quarterly:3,semiannual:6,annual:12}[f]||1}
+function freqLabel(f){return {monthly:'Mensile',bimonthly:'Bimestrale',quarterly:'Trimestrale',semiannual:'Semestrale',annual:'Annuale'}[f]||'Mensile'}
+function fixedEndLimit(f){
+  if(!f.endDate) return null;
+  const s=String(f.endDate);
+  if(/^\d{4}-\d{2}$/.test(s)){
+    const p=s.split('-').map(Number);
+    return new Date(p[0],p[1],0,23,59,59,999);
+  }
+  if(/^\d{4}-\d{2}-\d{2}$/.test(s)){
+    const p=s.split('-').map(Number);
+    return new Date(p[0],p[1]-1,p[2],23,59,59,999);
+  }
+  return null;
+}
+function fixedOccurrencesInCycle(f, cycle=currentCycle()){
+  if(f.active===false) return [];
+
+  const res=[];
+  const step=freqMonths(f.frequency);
+  const first=parseISO(f.startDate);
+
+  /*
+    LOGICA FISSE A MESE, NON A GIORNO RIGIDO
+
+    La decorrenza serve a fissare il MESE BASE.
+    Il giorno reale può variare: Vodafone può arrivare il 26, il 28 o il 30.
+    Quindi una fissa bimestrale inserita a maggio cade:
+      maggio, luglio, settembre, novembre...
+    non giugno, non agosto.
+
+    Per posizionarla nel ciclo 23→23 uso un "giorno contabile tecnico":
+      giorno inizio ciclo, es. 23 del mese di scadenza.
+    Se è carta credito, su quel mese applico comunque:
+      data contabile = 10 del mese successivo.
+  */
+
+  const technicalDay=Number(state.settings.cycleDay||23);
+  const firstMonth=new Date(first.getFullYear(), first.getMonth(), 1);
+  const endLimit=fixedEndLimit(f);
+
+  for(let i=0;i<240;i++){
+    const occMonth=addMonths(firstMonth,i*step);
+    const technicalOcc=new Date(
+      occMonth.getFullYear(),
+      occMonth.getMonth(),
+      Math.min(technicalDay, 28)
+    );
+
+    if(endLimit && technicalOcc>endLimit) break;
+
+    const acc=accountingDate({date:iso(technicalOcc),method:f.method});
+
+    if(acc>=cycle.start && acc<cycle.end){
+      res.push({
+        sourceId:f.id,
+        name:f.name,
+        amount:f.amount,
+        category:f.category,
+        method:f.method,
+        occurrenceDate:iso(technicalOcc),
+        accountingDate:acc,
+        frequency:f.frequency,
+        monthLabel:occMonth.toLocaleDateString('it-IT',{month:'long',year:'numeric'})
+      });
+    }
+
+    if(acc>=cycle.end) break;
+  }
+  return res;
+}
+function nextFinecoChargeDate(ref=new Date()){
+  const day=Number(state.settings.finecoDay||10); let d=new Date(ref.getFullYear(),ref.getMonth(),day); if(ref>d) d=new Date(ref.getFullYear(),ref.getMonth()+1,day); return d;
+}
+function futureSalariesUntil(today=new Date()){
+  const first=state.settings.firstFutureSalaryDate ? parseISO(state.settings.firstFutureSalaryDate) : new Date(2026,5,23);
+  const amount=Number(state.settings.income||0);
+  if(!amount || today<first) return 0;
+  let total=0;
+  for(let d=new Date(first); d<=today; d=new Date(d.getFullYear(),d.getMonth()+1,d.getDate())){
+    total += amount;
+  }
+  return total;
+}
+function reserveEstimate(){
+  /*
+    SALDO CONTO NASCOSTO:
+    parte dal saldo reale attuale indicato dall'utente: 3600 €
+    questo saldo include già lo stipendio di maggio.
+    Da lì in avanti si aggiungono solo gli stipendi futuri, dal primo indicato
+    (default 23/06/2026), e si sottraggono le spese effettivamente contabilizzate.
+    La carta credito scala solo alla data contabile del 10 del mese successivo.
+  */
+  const today=new Date();
+  const startDate=state.settings.balanceStartDate ? parseISO(state.settings.balanceStartDate) : new Date(2026,4,28);
+  const varSpent=state.expenses.filter(e=>accountingDate(e)>=startDate && accountingDate(e)<=today).reduce((s,e)=>s+e.amount,0);
+  const fixedSpent=state.fixed.flatMap(f=>fixedOccurrencesInCycle(f,{start:startDate,end:new Date(today.getFullYear()+2,11,31)}).filter(o=>o.accountingDate>=startDate && o.accountingDate<=today)).reduce((s,o)=>s+o.amount,0);
+  return Number(state.settings.reserveStart||3600)+futureSalariesUntil(today)-varSpent-fixedSpent;
+}
+function cycleData(){
+  const cycle=currentCycle();
+  const vars=state.expenses.filter(e=>inCycleByAccounting(e,cycle));
+  const fixedOcc=state.fixed.flatMap(f=>fixedOccurrencesInCycle(f,cycle));
+  const variableTotal=vars.reduce((s,e)=>s+e.amount,0);
+  const immediateTotal=vars.filter(e=>e.method!=='fineco_credit').reduce((s,e)=>s+e.amount,0);
+  const creditInCycleTotal=vars.filter(e=>e.method==='fineco_credit').reduce((s,e)=>s+e.amount,0);
+  const fixedTotal=fixedOcc.reduce((s,e)=>s+e.amount,0);
+  const budget=Number(state.settings.budget||0); const income=Number(state.settings.income||0);
+  const remain=budget-variableTotal; const saved=income-fixedTotal-budget; const reserve=reserveEstimate();
+  const days=Math.max(1, Math.ceil((cycle.end - new Date())/86400000));
+  const daily=remain/days;
+  const totalDays=Math.max(1, Math.ceil((cycle.end-cycle.start)/86400000));
+  const elapsed=Math.min(totalDays, Math.max(1, Math.ceil((new Date()-cycle.start)/86400000)+1));
+  const expectedSpent=budget*(elapsed/totalDays); const overPace=Math.max(0, variableTotal-expectedSpent);
+  const nonNecessary=vars.filter(e=>!e.necessary).reduce((s,e)=>s+e.amount,0);
+  const unplanned=vars.filter(e=>!e.planned).reduce((s,e)=>s+e.amount,0);
+  const status = remain<0 ? 'red' : (variableTotal>expectedSpent*1.1 ? 'yellow' : 'green');
+  const cardCycle=vars.filter(e=>e.method==='fineco_credit').reduce((s,e)=>s+e.amount,0);
+  const cardPending=state.expenses.filter(e=>e.method==='fineco_credit' && accountingDate(e)>new Date()).reduce((s,e)=>s+e.amount,0);
+  const cardChargeCycle=cardCycle;
+  return {cycle,vars,fixedOcc,variableTotal,immediateTotal,creditInCycleTotal,fixedTotal,budget,income,remain,saved,reserve,daily,days,expectedSpent,overPace,nonNecessary,unplanned,status,cardCycle,cardPending,cardChargeCycle};
+}
+function previewExpense(date,method,target){
+  if(!date){document.getElementById(target).innerHTML='Inserisci una data.'; return;}
+  const acc=(method==='fineco_credit')?finecoAccountingDate(date):parseISO(date); const c=cycleForDate(acc);
+  document.getElementById(target).innerHTML=`<b>Data spesa:</b> ${it(parseISO(date))}<br><b>Data contabile usata dal ciclo:</b> ${it(acc)}<br><b>Ciclo di competenza:</b> ${it(c.start)} → ${it(c.end)}${method==='fineco_credit'?'<br><span class="tag blue">Carta di credito: addebito il 10 del mese successivo</span>':''}`;
+}
+function resetExpenseForm(){document.getElementById('expDate').value=iso(new Date());document.getElementById('expAmount').value='';document.getElementById('expCategory').value='Abbigliamento';document.getElementById('expMethod').value='immediato';document.getElementById('expDesc').value='';document.getElementById('expNecessary').value='true';document.getElementById('expPlanned').value='true';previewExpense(document.getElementById('expDate').value,document.getElementById('expMethod').value,'expPreview')}
+function resetFixedForm(){document.getElementById('fixName').value='';document.getElementById('fixAmount').value='';document.getElementById('fixStartDate').value=iso(new Date());document.getElementById('fixEndDate').value='';document.getElementById('fixFrequency').value='monthly';document.getElementById('fixCategory').value='Bollette / utenze';document.getElementById('fixMethod').value='immediato';}
+function resetSettingsView(){document.getElementById('setIncome').value=state.settings.income;document.getElementById('setBudget').value=state.settings.budget;document.getElementById('setCycleDay').value=state.settings.cycleDay;document.getElementById('setFinecoDay').value=state.settings.finecoDay;document.getElementById('setReserveStart').value=state.settings.reserveStart;document.getElementById('setReservePassword').value=state.settings.reservePassword;document.getElementById('setBalanceStartDate').value=state.settings.balanceStartDate||'2026-05-28';document.getElementById('setFirstFutureSalaryDate').value=state.settings.firstFutureSalaryDate||'2026-06-23';}
+function toggleReserve(){const pwd=state.settings.reservePassword||'G12'; if(state.ui.reserveUnlocked){state.ui.reserveUnlocked=false; persist(); render(); return;} const p=prompt('Password saldo conto nascosto'); if(p===null) return; if(p===pwd){state.ui.reserveUnlocked=true; persist(); render();} else alert('Password errata.')}
+function showSection(name){['report','insert','budget','backup'].forEach(n=>{document.getElementById('section-'+n).classList.toggle('active', n===name); document.getElementById('pill'+n.charAt(0).toUpperCase()+n.slice(1)).classList.toggle('active', n===name)}); ['report','insert','budget'].forEach(n=>{const el=document.getElementById('nav'+n.charAt(0).toUpperCase()+n.slice(1)); if(el) el.classList.toggle('active', n===name)}); if(name==='insert') resetExpenseForm(); if(name==='budget'){resetSettingsView();} render()}
+function expenseCard(e){const acc=accountingDate(e); return `<div class="list-item" onclick="openExpenseEdit('${e.id}')"><div class="li-head"><div><div class="li-title">${esc(e.category)}${e.desc?' — '+esc(e.desc):''}</div><div class="meta">Data spesa: ${it(parseISO(e.date))}<br>Data contabile: ${it(acc)}<br>${e.method==='fineco_credit'?'Carta di credito':'Immediato / conto'}</div><span class="tag ${e.method==='fineco_credit'?'blue':'green'}">${e.method==='fineco_credit'?'Carta di credito':'Immediato / conto'}</span>${!e.necessary?'<span class="tag gray">Non necessaria</span>':''}${!e.planned?'<span class="tag gray">Non prevista</span>':''}</div><div class="amt">${euro(e.amount)}</div></div></div>`}
+function fixedCard(f){const occ=fixedOccurrencesInCycle(f); const next=occ[0]; const base=parseISO(f.startDate).toLocaleDateString('it-IT',{month:'long',year:'numeric'}); const fine=f.endDate?it(parseISO((f.endDate.length===7?f.endDate+'-01':f.endDate))):'senza scadenza'; return `<div class="list-item fixed" onclick="openFixedEdit('${f.id}')"><div class="li-head"><div><div class="li-title">${esc(f.name)}</div><div class="meta">${freqLabel(f.frequency)} · ${esc(f.category)}<br>Mese base: ${base}<br>Fino al giorno: ${fine}${next?`<br>Nel ciclo: ${next.monthLabel||it(parseISO(next.occurrenceDate))} → contabile ${it(next.accountingDate)}`:'<br>Non cade nel ciclo attivo'}</div><span class="tag orange">Spesa fissa</span></div><div class="amt">${euro(f.amount)}</div></div></div>`}
+function saveExpense(){const date=document.getElementById('expDate').value; const amount=Number(document.getElementById('expAmount').value); if(!date||!amount){alert('Inserisci data e importo.'); return;} state.expenses.unshift({id:String(Date.now()),date,amount,category:document.getElementById('expCategory').value,method:document.getElementById('expMethod').value,desc:document.getElementById('expDesc').value.trim(),necessary:document.getElementById('expNecessary').value==='true',planned:document.getElementById('expPlanned').value==='true'}); persist(); showSection('report')}
+function saveFixed(){const name=document.getElementById('fixName').value.trim()||'Spesa fissa'; const amount=Number(document.getElementById('fixAmount').value); const startDate=document.getElementById('fixStartDate').value; if(!amount||!startDate){alert('Inserisci importo e decorrenza.'); return;} state.fixed.unshift({id:String(Date.now()),name,amount,startDate,endDate:document.getElementById('fixEndDate').value,frequency:document.getElementById('fixFrequency').value,category:document.getElementById('fixCategory').value,method:document.getElementById('fixMethod').value,active:true}); persist(); render(); resetFixedForm()}
+function saveSettings(){state.settings.income=Number(document.getElementById('setIncome').value||0); state.settings.budget=Number(document.getElementById('setBudget').value||0); state.settings.cycleDay=Number(document.getElementById('setCycleDay').value||23); state.settings.finecoDay=Number(document.getElementById('setFinecoDay').value||10); state.settings.reserveStart=Number(document.getElementById('setReserveStart').value||3600); state.settings.balanceStartDate=String(document.getElementById('setBalanceStartDate').value||'2026-05-28'); state.settings.firstFutureSalaryDate=String(document.getElementById('setFirstFutureSalaryDate').value||'2026-06-23'); state.settings.reservePassword=String(document.getElementById('setReservePassword').value||'G12'); persist(); render(); alert('Impostazioni salvate.')}
+function openExpenseEdit(id){const e=state.expenses.find(x=>x.id===id); if(!e) return; document.getElementById('editExpId').value=e.id; document.getElementById('editExpDate').value=e.date; document.getElementById('editExpAmount').value=e.amount; document.getElementById('editExpCategory').value=e.category; document.getElementById('editExpMethod').value=e.method; document.getElementById('editExpDesc').value=e.desc||''; document.getElementById('editExpNecessary').value=String(e.necessary); document.getElementById('editExpPlanned').value=String(e.planned); previewExpense(e.date,e.method,'editExpPreview'); document.getElementById('editModal').classList.remove('hidden')}
+function closeEdit(){document.getElementById('editModal').classList.add('hidden')}
+function updateExpense(){const id=document.getElementById('editExpId').value; const i=state.expenses.findIndex(x=>x.id===id); if(i<0) return; state.expenses[i]={id,date:document.getElementById('editExpDate').value,amount:Number(document.getElementById('editExpAmount').value),category:document.getElementById('editExpCategory').value,method:document.getElementById('editExpMethod').value,desc:document.getElementById('editExpDesc').value.trim(),necessary:document.getElementById('editExpNecessary').value==='true',planned:document.getElementById('editExpPlanned').value==='true'}; persist(); closeEdit(); render()}
+function deleteExpense(){const id=document.getElementById('editExpId').value; if(confirm('Cancellare questa uscita?')){state.expenses=state.expenses.filter(x=>x.id!==id); persist(); closeEdit(); render()}}
+function openFixedEdit(id){const f=state.fixed.find(x=>x.id===id); if(!f) return; document.getElementById('editFixId').value=f.id; document.getElementById('editFixName').value=f.name; document.getElementById('editFixAmount').value=f.amount; document.getElementById('editFixStartDate').value=f.startDate; document.getElementById('editFixEndDate').value=(f.endDate||'').slice(0,10); document.getElementById('editFixFrequency').value=f.frequency; document.getElementById('editFixCategory').value=f.category; document.getElementById('editFixMethod').value=f.method; document.getElementById('editFixedModal').classList.remove('hidden')}
+function closeFixedEdit(){document.getElementById('editFixedModal').classList.add('hidden')}
+function updateFixed(){const id=document.getElementById('editFixId').value; const i=state.fixed.findIndex(x=>x.id===id); if(i<0) return; state.fixed[i]={id,name:document.getElementById('editFixName').value.trim()||'Spesa fissa',amount:Number(document.getElementById('editFixAmount').value),startDate:document.getElementById('editFixStartDate').value,endDate:document.getElementById('editFixEndDate').value,frequency:document.getElementById('editFixFrequency').value,category:document.getElementById('editFixCategory').value,method:document.getElementById('editFixMethod').value,active:true}; persist(); closeFixedEdit(); render()}
+function deleteFixed(){const id=document.getElementById('editFixId').value; if(confirm('Cancellare questa spesa fissa?')){state.fixed=state.fixed.filter(x=>x.id!==id); persist(); closeFixedEdit(); render()}}
+function exportBackup(){const blob=new Blob([JSON.stringify({app:'G12 Money',version:'Rebuilt Fineco v1.5 Saldo Conto Nascosto',...state},null,2)],{type:'application/json'}); const url=URL.createObjectURL(blob); const a=document.createElement('a'); a.href=url; a.download=`g12_money_backup_${iso(new Date())}.json`; a.click(); URL.revokeObjectURL(url)}
+async function importBackup(ev){const f=ev.target.files[0]; if(!f) return; try{const txt=await f.text(); state=normalize(JSON.parse(txt)); persist(); fillCats(); resetSettingsView(); resetExpenseForm(); resetFixedForm(); render(); alert('Backup importato.')}catch(e){console.error(e); alert('Import fallito. Prova con import manuale.')} ev.target.value=''}
+function importManual(){try{state=normalize(JSON.parse(document.getElementById('manualJson').value)); persist(); fillCats(); resetSettingsView(); resetExpenseForm(); resetFixedForm(); render(); alert('Backup importato.');}catch(e){alert('JSON non valido.')}}
+function render(){
+  const d=cycleData();
+  document.getElementById('headerCycle').textContent=`ciclo ${it(d.cycle.start)} → ${it(d.cycle.end)} · giorno ${state.settings.cycleDay}`;
+  document.getElementById('topIncome').textContent=euro(d.income).replace(',00','');
+  document.getElementById('topFixed').textContent=euro(d.fixedTotal).replace(',00','');
+  document.getElementById('topBudget').textContent=euro(d.budget).replace(',00','');
+  document.getElementById('topVariable').textContent=euro(d.immediateTotal).replace(',00','');
+  document.getElementById('topRemain').textContent=euro(d.remain).replace(',00','');
+  document.getElementById('topReserve').textContent=state.ui.reserveUnlocked?euro(d.reserve).replace(',00',''):'••••';
+  document.getElementById('dailyLeft').textContent=euro(d.daily).replace(',00','');
+  const stat=document.getElementById('statusPill'); stat.className='status '+(d.status==='green'?'green':d.status==='red'?'red':'yellow'); stat.textContent=d.status==='green'?'In linea':d.status==='red'?'Rosso':'Rischio';
+  const pct=Math.max(0,Math.min(100, (d.variableTotal/Math.max(1,d.budget))*100)); const bf=document.getElementById('barFill'); bf.style.width=pct+'%'; bf.style.background=d.status==='green'?'var(--green)':d.status==='red'?'var(--red)':'var(--yellow)';
+  document.getElementById('bigNote').textContent=`Budget scalato: immediate ${euro(d.immediateTotal)} + carta credito addebitata nel ciclo ${euro(d.creditInCycleTotal)} = ${euro(d.variableTotal)}. Residuo ${euro(d.remain)}.`;
+  document.getElementById('cycleFrame').innerHTML=`<div class="small2"><b>Ciclo:</b> ${it(d.cycle.start)} → ${it(d.cycle.end)}<br><b>Guadagno ciclo:</b> ${euro(d.income)}<br><b>Base stipendio usata:</b> reale del ciclo (${euro(d.income)})<br><b>Spese fisse ciclo:</b> ${euro(d.fixedTotal)}<br><b>Budget massimo variabile:</b> ${euro(d.budget)}<br><b>Variabili immediate nel ciclo:</b> ${euro(d.immediateTotal)}<br><b>Carta credito addebitata nel ciclo:</b> ${euro(d.creditInCycleTotal)}<br><b>Totale variabili contabilizzate nel ciclo:</b> ${euro(d.variableTotal)}<br><b>Residuo budget:</b> ${euro(d.remain)}<br><b>Risparmio previsto/protetto:</b> ${euro(d.saved)}<br><b>Saldo conto nascosto:</b> ${state.ui.reserveUnlocked?euro(d.reserve):'••••'}<br><b>Media giornaliera residua per ${d.days} giorni:</b> ${euro(d.daily)}<br><b>Ritmo spesa:</b> ${d.overPace>0?`sopra ritmo di ${euro(d.overPace)}`:'in linea'}<br><b>Non necessarie:</b> ${euro(d.nonNecessary)} · <b>Non previste:</b> ${euro(d.unplanned)}</div>`;
+  document.getElementById('ccUsed').textContent=euro(d.cardCycle);
+  document.getElementById('ccPending').textContent=euro(d.cardPending);
+  document.getElementById('ccChargeCycle').textContent='10 mese succ.';
+  document.getElementById('ccNextCharge').textContent=it(nextFinecoChargeDate());
+  const latest = [...d.vars.map(x=>({t:'e',sort:accountingDate(x),x})), ...d.fixedOcc.map(x=>({t:'f',sort:x.accountingDate,x}))].sort((a,b)=>b.sort-a.sort).slice(0,8);
+  document.getElementById('latestList').innerHTML = latest.length?latest.map(item=>item.t==='e'?expenseCard(item.x):`<div class="list-item fixed"><div class="li-head"><div><div class="li-title">${esc(item.x.name)}</div><div class="meta">${freqLabel(item.x.frequency)} · ${esc(item.x.category)}<br>Mese scadenza: ${item.x.monthLabel||it(parseISO(item.x.occurrenceDate))}<br>Data contabile: ${it(item.x.accountingDate)}</div><span class="tag orange">Spesa fissa</span></div><div class="amt">${euro(item.x.amount)}</div></div></div>`).join(''):'<div class="note">Nessuna uscita nel ciclo.</div>';
+  document.getElementById('fixedList').innerHTML = state.fixed.length?state.fixed.map(fixedCard).join(''):'<div class="note">Nessuna spesa fissa inserita.</div>';
+}
+
+document.addEventListener('input', e=>{
+  if(e.target.id==='expDate' || e.target.id==='expMethod') previewExpense(document.getElementById('expDate').value,document.getElementById('expMethod').value,'expPreview');
+  if(e.target.id==='editExpDate' || e.target.id==='editExpMethod') previewExpense(document.getElementById('editExpDate').value,document.getElementById('editExpMethod').value,'editExpPreview');
+});
+document.getElementById('editModal').addEventListener('click',e=>{if(e.target.id==='editModal') closeEdit()});
+document.getElementById('editFixedModal').addEventListener('click',e=>{if(e.target.id==='editFixedModal') closeFixedEdit()});
+fillCats(); resetSettingsView(); resetExpenseForm(); resetFixedForm(); render();
+</script>
+</body></html>
